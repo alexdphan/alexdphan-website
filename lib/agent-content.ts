@@ -78,9 +78,9 @@ Do not send passwords, private keys, financial account information, health recor
 
 const privacyMarkdown = `# Privacy at alexdphan.com
 
-> A plain-language description of hosting, external links, and on-demand video embeds. Last updated August 23, 2026.
+> A plain-language description of hosting, external links, and on-demand video embeds. Last updated December 29, 2026.
 
-This website does not provide accounts, comments, payments, or a contact form. Its current implementation does not include a first-party analytics SDK or advertising tracker. The site is hosted on Vercel, which may process standard request data needed to deliver and protect the service, such as an IP address, requested URL, browser information, timing, and diagnostic logs.
+This website does not provide accounts, comments, payments, or a contact form. Its current implementation does not include a first-party analytics SDK or advertising tracker. The site is hosted on Cloudflare, which may process standard request data needed to deliver and protect the service, such as an IP address, requested URL, browser information, timing, and diagnostic logs.
 
 Rho and Browserbase previews use Cloudflare Stream. New York City and San Francisco previews use YouTube's privacy-enhanced domain. These players do not load when the page first opens; they load only after a visitor selects a preview. The provider may then receive standard request and device information under its own privacy terms.
 

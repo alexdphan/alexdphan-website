@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   return (
     <InfoPage
       title="Privacy"
-      intro="What this small personal website does—and does not—collect. Last updated August 23, 2026."
+      intro="What this small personal website does—and does not—collect. Last updated December 29, 2026."
       sections={[
         {
           heading: "Information on this site",
@@ -30,9 +30,9 @@ export default function PrivacyPage() {
                 a form on this website.
               </p>
               <p>
-                The site is hosted on Vercel. Like other hosting providers,
-                Vercel may process standard request data needed to deliver and
-                protect the service, such as an IP address, requested URL,
+                The site is hosted on Cloudflare. Like other hosting providers,
+                Cloudflare may process standard request data needed to deliver
+                and protect the service, such as an IP address, requested URL,
                 browser information, timing, and diagnostic logs.
               </p>
             </>
