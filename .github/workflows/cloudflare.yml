@@ -61,10 +61,9 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN"
           test -n "$CLOUDFLARE_ACCOUNT_ID"
-          slug="$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-30 | sed 's/-$//')"
+          slug="$(printf '%s' "$BRANCH_NAME" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-16 | sed 's/-$//')"
           hash="$(printf '%s' "$BRANCH_NAME" | sha256sum | cut -c1-8)"
-          result="$(pnpm exec wrangler preview --name "branch-${slug:-preview}-$hash" --json)"
-          printf '%s\n' "$result"
-          url="$(printf '%s' "$result" | jq -er '.preview.urls[0]')"
+          pnpm exec wrangler preview --name "branch-${slug:-preview}-$hash" --json | tee "$RUNNER_TEMP/ap-preview.json"
+          url="$(jq -er '.preview.urls[0]' "$RUNNER_TEMP/ap-preview.json")"
           curl --fail --silent --show-error --retry 5 --retry-delay 2 "$url" >/dev/null
           printf '### Cloudflare branch preview\n%s\n' "$url" >> "$GITHUB_STEP_SUMMARY"
