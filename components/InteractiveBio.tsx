@@ -44,7 +44,15 @@ export default function InteractiveBio() {
       press = null;
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActivePreview(null);
+      if (event.key !== "Escape") return;
+      // Return focus to the word that opened the preview before it closes.
+      const panel = document.getElementById(`profile-preview-${activePreview}`);
+      if (panel?.contains(document.activeElement)) {
+        rootRef.current
+          ?.querySelector<HTMLElement>(`[aria-controls="${panel.id}"]`)
+          ?.focus();
+      }
+      setActivePreview(null);
     };
 
     document.addEventListener("pointerdown", startOutsidePress);
