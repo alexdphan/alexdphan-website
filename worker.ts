@@ -56,6 +56,11 @@ const worker = {
     const isReadMethod = request.method === "GET" || request.method === "HEAD";
     if (!isReadMethod || !isNegotiablePagePath(url.pathname)) {
       const response = await env.ASSETS.fetch(request);
+      if (response.ok && url.pathname.endsWith(".txt")) {
+        const headers = new Headers(response.headers);
+        headers.set("Content-Type", "text/plain; charset=utf-8");
+        return new Response(response.body, { status: response.status, headers });
+      }
       if (!response.ok || !CACHEABLE_FILE.test(url.pathname)) return response;
       const headers = new Headers(response.headers);
       headers.set(

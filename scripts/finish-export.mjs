@@ -47,7 +47,9 @@ for (const page of ["index", "about", "contact", "privacy", "404"]) {
 
   // Fail the build, rather than ship a broken page, if Next changes its output.
   const kept = after.match(/<script\b/g)?.length ?? 0;
-  if (kept !== 3 || !after.includes("</main>") || /_next\/[^"]+\.js/.test(after)) {
+  // Theme, hover prerendering and, except on the 404, structured data.
+  const expected = page === "404" ? 2 : 3;
+  if (kept !== expected || !after.includes("</main>") || /_next\/[^"]+\.js/.test(after)) {
     throw new Error(`${page}.html: unexpected markup (${kept} scripts kept)`);
   }
 

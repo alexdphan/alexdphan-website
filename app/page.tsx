@@ -1,13 +1,19 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import alex from "@/app/images/alex.webp";
+import { pageJsonLd } from "@/app/metadata";
 import InteractiveBio from "@/components/InteractiveBio";
+import JsonLd from "@/components/JsonLd";
 
 export default function Home() {
   return (
     <div className="flex w-full flex-col gap-5 sm:gap-6">
+      <JsonLd
+        data={pageJsonLd({ type: "ProfilePage", path: "/", name: "Alex Phan" })}
+      />
       <header className="w-full">
-        <div className="flex items-center gap-3">
+        <Link href="/about" className="flex w-fit items-center gap-3">
           <Image
             src={alex}
             alt="Alex Phan"
@@ -36,7 +42,7 @@ export default function Home() {
               Alex Phan
             </p>
           </div>
-        </div>
+        </Link>
       </header>
 
       {/* Hydrated on its own by scripts/bio-island.tsx */}

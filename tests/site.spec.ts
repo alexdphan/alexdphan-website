@@ -119,3 +119,35 @@ test("serves markdown to agents, real 404s and security headers", async ({ reque
   expect(markdown.headers()["content-type"]).toContain("text/markdown");
   expect((await request.get("/nope")).status()).toBe(404);
 });
+
+test("every page describes itself to search engines and assistants", async ({ request }) => {
+  const origin = "https://www.alexdphan.com";
+  const seen = { titles: new Set<string>(), descriptions: new Set<string>() };
+  const types = { "/": "ProfilePage", "/about": "AboutPage", "/contact": "ContactPage", "/privacy": "WebPage" };
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+
+  for (const [path, type] of Object.entries(types)) {
+    const html = await (await request.get(path)).text();
+    const find = (pattern: RegExp) => html.match(pattern)?.[1] ?? "";
+    const url = path === "/" ? origin : origin + path;
+    expect(find(/<link rel="canonical" href="([^"]+)"/)).toBe(url);
+    expect(find(/<meta property="og:url" content="([^"]+)"/)).toBe(url);
+    seen.titles.add(find(/<title>([^<]+)/));
+    const description = find(/<meta name="description" content="([^"]+)"/);
+    expect(description.length).toBeGreaterThan(70);
+    expect(description.length).toBeLessThan(161);
+    seen.descriptions.add(description);
+
+    const data = JSON.parse(find(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/));
+    expect(data["@graph"][0]).toMatchObject({ "@type": type, url: origin + path });
+    expect(html.match(/<h1\b/g)).toHaveLength(1);
+    expect(sitemap).toContain(`<loc>${origin}${path}</loc>`);
+  }
+  expect(seen.titles.size).toBe(4);
+  expect(seen.descriptions.size).toBe(4);
+
+  // Pages must be reachable by links, not only through the sitemap.
+  expect(await (await request.get("/")).text()).toContain('href="/about"');
+  expect(await (await request.get("/nope")).text()).toContain("noindex");
+  expect((await request.get("/llms.txt")).headers()["content-type"]).toContain("utf-8");
+});

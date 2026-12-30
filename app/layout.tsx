@@ -2,7 +2,7 @@ import { AgentationToolbar } from "@/components/AgentationToolbar";
 import type { Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { metadata, profilePageJsonLd } from "./metadata";
+import { metadata } from "./metadata";
 
 export { metadata };
 
@@ -71,12 +71,6 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="antialiased">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c"),
-          }}
-        />
         <script
           type="speculationrules"
           dangerouslySetInnerHTML={{ __html: speculationRules }}
