@@ -1,32 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
-import { preconnect } from "react-dom";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import type { PreviewKey } from "@/components/AnimatedDropdowns";
+import AnimatedDropdowns, {
+  type PreviewKey,
+} from "@/components/AnimatedDropdowns";
 
-type MediaPreviewKey = Exclude<PreviewKey, "contact">;
-
-const STREAM_ORIGIN =
-  "https://customer-vs7mnf7pn9caalyg.cloudflarestream.com";
-const YOUTUBE_ORIGIN = "https://www.youtube.com";
-
-const loadAnimatedDropdowns = () => import("@/components/AnimatedDropdowns");
-const AnimatedDropdowns = dynamic(loadAnimatedDropdowns, { ssr: false });
-
-function warmMediaConnection(preview: MediaPreviewKey) {
-  preconnect(
-    preview === "rho" || preview === "browserbase"
-      ? STREAM_ORIGIN
-      : YOUTUBE_ORIGIN
-  );
-}
-
-function warmPreview(preview: PreviewKey) {
-  void loadAnimatedDropdowns();
-  if (preview !== "contact") warmMediaConnection(preview);
-}
+// Long enough for the closing animation to finish.
+const CLOSE_MS = 250;
 
 export default function InteractiveBio() {
   const [activePreview, setActivePreview] = useState<PreviewKey | null>(null);
@@ -34,7 +15,17 @@ export default function InteractiveBio() {
   const rootRef = useRef<HTMLDivElement>(null);
   const dragOverlayRef = useRef<HTMLDivElement>(null);
 
+  // Players exist only while open, so a closed preview stops streaming.
   useEffect(() => {
+    const timer = window.setTimeout(
+      () => setPreparedPreviews(activePreview ? [activePreview] : []),
+      CLOSE_MS
+    );
+    return () => window.clearTimeout(timer);
+  }, [activePreview]);
+
+  // Layout effect: listen before the next key press or tap can arrive.
+  useLayoutEffect(() => {
     if (!activePreview) return;
 
     // Close on a tap or click outside, but not when a touch starts a scroll.
@@ -54,7 +45,15 @@ export default function InteractiveBio() {
       press = null;
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActivePreview(null);
+      if (event.key !== "Escape") return;
+      // Return focus to the word that opened the preview before it closes.
+      const panel = document.getElementById(`profile-preview-${activePreview}`);
+      if (panel?.contains(document.activeElement)) {
+        rootRef.current
+          ?.querySelector<HTMLElement>(`[aria-controls="${panel.id}"]`)
+          ?.focus();
+      }
+      setActivePreview(null);
     };
 
     document.addEventListener("pointerdown", startOutsidePress);
@@ -152,15 +151,12 @@ export default function InteractiveBio() {
     };
   }, []);
 
-  const preparePreview = (preview: PreviewKey) => {
-    warmPreview(preview);
+  // Video providers are contacted on click, never on hover, as the privacy page
+  // promises.
+  const togglePreview = (preview: PreviewKey) => {
     setPreparedPreviews((current) =>
       current.includes(preview) ? current : [...current, preview]
     );
-  };
-
-  const togglePreview = (preview: PreviewKey) => {
-    preparePreview(preview);
     setActivePreview((current) => (current === preview ? null : preview));
   };
 
@@ -168,9 +164,6 @@ export default function InteractiveBio() {
     "aria-controls": `profile-preview-${preview}`,
     "aria-expanded": activePreview === preview,
     onClick: () => togglePreview(preview),
-    onFocus: () => preparePreview(preview),
-    onPointerDown: () => preparePreview(preview),
-    onPointerEnter: () => preparePreview(preview),
   });
 
   return (

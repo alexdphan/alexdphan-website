@@ -87,7 +87,7 @@ function streamUrl(video: string) {
 }
 
 function youtubeUrl(id: string) {
-  return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&fs=0&iv_load_policy=3&disablekb=1&cc_load_policy=0&playsinline=1&loop=1&playlist=${id}`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&fs=0&iv_load_policy=3&disablekb=1&cc_load_policy=0&playsinline=1&loop=1&playlist=${id}`;
 }
 
 export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) {
