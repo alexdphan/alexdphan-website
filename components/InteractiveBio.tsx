@@ -2,37 +2,29 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { preconnect } from "react-dom";
 
 import type { PreviewKey } from "@/components/AnimatedDropdowns";
-
-type MediaPreviewKey = Exclude<PreviewKey, "contact">;
-
-const STREAM_ORIGIN =
-  "https://customer-vs7mnf7pn9caalyg.cloudflarestream.com";
-const YOUTUBE_ORIGIN = "https://www.youtube.com";
 
 const loadAnimatedDropdowns = () => import("@/components/AnimatedDropdowns");
 const AnimatedDropdowns = dynamic(loadAnimatedDropdowns, { ssr: false });
 
-function warmMediaConnection(preview: MediaPreviewKey) {
-  preconnect(
-    preview === "rho" || preview === "browserbase"
-      ? STREAM_ORIGIN
-      : YOUTUBE_ORIGIN
-  );
-}
-
-function warmPreview(preview: PreviewKey) {
-  void loadAnimatedDropdowns();
-  if (preview !== "contact") warmMediaConnection(preview);
-}
+// Long enough for the closing animation to finish.
+const CLOSE_MS = 400;
 
 export default function InteractiveBio() {
   const [activePreview, setActivePreview] = useState<PreviewKey | null>(null);
   const [preparedPreviews, setPreparedPreviews] = useState<PreviewKey[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const dragOverlayRef = useRef<HTMLDivElement>(null);
+
+  // Players exist only while open, so a closed preview stops streaming.
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setPreparedPreviews(activePreview ? [activePreview] : []),
+      CLOSE_MS
+    );
+    return () => window.clearTimeout(timer);
+  }, [activePreview]);
 
   useEffect(() => {
     if (!activePreview) return;
@@ -152,15 +144,14 @@ export default function InteractiveBio() {
     };
   }, []);
 
-  const preparePreview = (preview: PreviewKey) => {
-    warmPreview(preview);
+  // Hovering loads our own code only. Video providers are contacted on click,
+  // as the privacy page promises.
+  const warmCode = () => void loadAnimatedDropdowns();
+
+  const togglePreview = (preview: PreviewKey) => {
     setPreparedPreviews((current) =>
       current.includes(preview) ? current : [...current, preview]
     );
-  };
-
-  const togglePreview = (preview: PreviewKey) => {
-    preparePreview(preview);
     setActivePreview((current) => (current === preview ? null : preview));
   };
 
@@ -168,9 +159,8 @@ export default function InteractiveBio() {
     "aria-controls": `profile-preview-${preview}`,
     "aria-expanded": activePreview === preview,
     onClick: () => togglePreview(preview),
-    onFocus: () => preparePreview(preview),
-    onPointerDown: () => preparePreview(preview),
-    onPointerEnter: () => preparePreview(preview),
+    onFocus: warmCode,
+    onPointerEnter: warmCode,
   });
 
   return (
