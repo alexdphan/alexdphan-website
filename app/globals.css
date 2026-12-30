@@ -97,11 +97,6 @@ html {
   }
 }
 
-/* The short home page sits a little lower so it feels placed, not stranded */
-.home-shell {
-  padding-top: clamp(0rem, 9vh, 6rem);
-}
-
 /* Grows the tappable area toward 44px without shifting the layout */
 .touch-target {
   position: relative;

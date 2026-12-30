@@ -147,7 +147,7 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
       </div>
 
       {preview === "browserbase" ? (
-        <div className="relative -mx-6 sm:mx-0">
+        <div className="relative -mx-6 -mb-3 sm:mx-0">
           <div
             ref={projectListRef}
             aria-label="Browserbase projects"

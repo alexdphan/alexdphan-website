@@ -4,8 +4,8 @@ import InteractiveBio from "@/components/InteractiveBio";
 
 export default function Home() {
   return (
-    <div className="home-shell flex w-full flex-col gap-6">
-      <header className="flex items-center gap-3">
+    <div className="flex w-full flex-col gap-6">
+      <header className="flex flex-col gap-6">
         <Image
           src="/alex.jpg"
           alt=""

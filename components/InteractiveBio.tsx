@@ -174,7 +174,7 @@ export default function InteractiveBio() {
   return (
     <>
       <div ref={rootRef} className="flex w-full flex-col">
-        <div className="flex w-full flex-col gap-4 sm:gap-5">
+        <div className="flex w-full flex-col gap-6">
           <p className="text-body text-pretty">
             Pursuing opportunities elegantly simple, yet overlooked.
           </p>
@@ -189,8 +189,11 @@ export default function InteractiveBio() {
             >
               GTM Work
             </a>
-            , AI agents for revenue teams. Angel investing &amp; growth advising
-            on the side.
+            , AI agents for revenue teams.
+          </p>
+
+          <p className="text-body text-pretty text-[var(--text-muted)]">
+            Angel investing &amp; growth advising on the side.
           </p>
 
           <p className="text-body text-pretty text-[var(--text-muted)]">
@@ -245,7 +248,7 @@ export default function InteractiveBio() {
           mountedPreviews={mountedPreviews}
         />
 
-        <nav aria-label="Profiles" className="mt-8 flex gap-6 text-body">
+        <nav aria-label="Profiles" className="mt-6 flex gap-6 text-body">
           {PROFILE_LINKS.map((link) => (
             <a
               key={link.label}

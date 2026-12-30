@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <article className="flex flex-col gap-4 text-body">
+    <article className="flex flex-col gap-6 text-body">
       <h1 className="text-heading" style={{ color: "var(--text-primary)" }}>
         Page not found
       </h1>
@@ -10,7 +10,7 @@ export default function NotFound() {
         That address does not match a page on Alex Phan&apos;s site. Use one of
         these canonical routes instead.
       </p>
-      <nav aria-label="Page recovery" className="flex flex-wrap gap-x-5 gap-y-2">
+      <nav aria-label="Page recovery" className="flex flex-wrap gap-x-6 gap-y-2">
         <Link href="/" className="touch-target text-link">
           Home
         </Link>
