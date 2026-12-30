@@ -6,13 +6,14 @@ import AnimatedDropdowns, {
   type PreviewKey,
 } from "@/components/AnimatedDropdowns";
 
-const NEON: Record<PreviewKey, string> = {
-  rho: "var(--neon-clover)",
-  browserbase: "var(--neon-orange)",
-  nyc: "var(--neon-blue)",
-  sf: "var(--neon-magenta)",
-  contact: "var(--neon-violet)",
-};
+const PROFILE_LINKS = [
+  { href: "https://linkedin.com/in/alexanderdphan", label: "LinkedIn" },
+  { href: "https://x.com/alexdphan", label: "X" },
+  {
+    href: "https://alexdphan-github-io-alexander-phans-projects.vercel.app/projects",
+    label: "Archive",
+  },
+];
 
 // Slightly longer than the closing transition in globals.css.
 const CLOSE_MS = 200;
@@ -168,29 +169,22 @@ export default function InteractiveBio() {
     "aria-controls": `profile-preview-${preview}`,
     "aria-expanded": activePreview === preview,
     onClick: () => togglePreview(preview),
-    style: { "--neon": NEON[preview] } as React.CSSProperties,
   });
 
   return (
     <>
       <div ref={rootRef} className="flex w-full flex-col">
         <div className="flex w-full flex-col gap-4 sm:gap-5">
-          <p
-            className="text-display text-balance"
-            style={{ color: "var(--text-primary)" }}
-          >
+          <p className="text-body text-pretty">
             Pursuing opportunities elegantly simple, yet overlooked.
           </p>
 
-          <p
-            className="text-body text-pretty"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="text-body text-pretty">
             Angel investing &amp; growth advising on the side. Previously,
             growth engineer at{" "}
             <button
               type="button"
-              className="inline-preview-trigger touch-target"
+              className="inline-preview-trigger text-link touch-target"
               {...previewButtonProps("rho")}
             >
               Rho
@@ -198,22 +192,18 @@ export default function InteractiveBio() {
             and{" "}
             <button
               type="button"
-              className="inline-preview-trigger touch-target"
+              className="inline-preview-trigger text-link touch-target"
               {...previewButtonProps("browserbase")}
             >
               Browserbase
             </button>
-            {/* Keeps the full stop above the highlight. */}
-            <span className="relative">.</span>
+            .
           </p>
 
-          <p
-            className="text-body text-pretty"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="text-body text-pretty">
             <button
               type="button"
-              className="inline-preview-trigger touch-target"
+              className="inline-preview-trigger text-link touch-target"
               {...previewButtonProps("nyc")}
             >
               NYC
@@ -221,19 +211,18 @@ export default function InteractiveBio() {
             based,{" "}
             <button
               type="button"
-              className="inline-preview-trigger touch-target"
+              className="inline-preview-trigger text-link touch-target"
               {...previewButtonProps("sf")}
             >
               SF
             </button>{" "}
             frequent. Feel free to{" "}
-            <button
-              type="button"
-              className="inline-preview-trigger touch-target"
-              {...previewButtonProps("contact")}
+            <a
+              href="mailto:alexphan0515@gmail.com"
+              className="text-link whitespace-nowrap"
             >
               reach out
-            </button>{" "}
+            </a>{" "}
             if you’d like to chat.
           </p>
         </div>
@@ -242,6 +231,20 @@ export default function InteractiveBio() {
           activePreview={activePreview}
           mountedPreviews={mountedPreviews}
         />
+
+        <nav aria-label="Profiles" className="mt-8 flex gap-6 text-body">
+          {PROFILE_LINKS.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="quiet-link touch-target"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </div>
 
       <div

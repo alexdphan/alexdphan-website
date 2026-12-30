@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <article className="flex flex-col gap-4 text-body">
-      <h1 className="text-title" style={{ color: "var(--text-primary)" }}>
+      <h1 className="text-heading" style={{ color: "var(--text-primary)" }}>
         Page not found
       </h1>
       <p className="text-pretty" style={{ color: "var(--text-muted)" }}>

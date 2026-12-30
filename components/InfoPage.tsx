@@ -21,17 +21,16 @@ type InfoPageProps = {
 export default function InfoPage({ title, intro, sections }: InfoPageProps) {
   return (
     <article className="flex w-full flex-col gap-10">
-      <header className="flex flex-col gap-10">
+      <header className="flex flex-col gap-8">
         <Link
           href="/"
-          className="touch-target text-heading w-fit"
-          style={{ color: "var(--text-primary)" }}
+          className="quiet-link touch-target w-fit text-body"
         >
           Alex Phan
         </Link>
         <div className="flex flex-col gap-2">
           <h1
-            className="text-title"
+            className="text-heading"
             style={{ color: "var(--text-primary)" }}
           >
             {title}
@@ -50,13 +49,12 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
           <section key={section.heading} className="flex flex-col gap-2">
             <h2
               className="text-heading"
-              style={{ color: "var(--text-primary)" }}
+              style={{ color: "var(--text-muted)" }}
             >
               {section.heading}
             </h2>
             <div
               className="flex flex-col gap-3 text-body text-pretty"
-              style={{ color: "var(--text-secondary)" }}
             >
               {section.content}
             </div>
@@ -66,7 +64,7 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
 
       <nav
         aria-label="Information pages"
-        className="flex flex-wrap gap-x-5 gap-y-2 text-caption"
+        className="flex flex-wrap gap-x-6 gap-y-2 text-caption"
       >
         {INFO_LINKS.map((link) => {
           const isCurrent = link.label === title;
@@ -75,13 +73,13 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
               key={link.href}
               href={link.href}
               aria-current={isCurrent ? "page" : undefined}
-              className={`touch-target ${isCurrent ? "text-[var(--text-muted)]" : "text-link"}`}
+              className="quiet-link touch-target"
             >
               {link.label}
             </Link>
           );
         })}
-        <a href="/llms.txt" className="touch-target text-link">
+        <a href="/llms.txt" className="quiet-link touch-target">
           Agent guide
         </a>
       </nav>

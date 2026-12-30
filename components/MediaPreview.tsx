@@ -132,7 +132,7 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
         : youtubePreview?.label;
 
   return (
-    <div className="tray w-full">
+    <div className="w-full">
       <div className="media-frame aspect-video w-full overflow-hidden">
         <VideoIframe
           key={src}
@@ -147,11 +147,11 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
       </div>
 
       {preview === "browserbase" ? (
-        <div className="relative -mx-1.5 -mb-1.5">
+        <div className="relative -mx-6 sm:mx-0">
           <div
             ref={projectListRef}
             aria-label="Browserbase projects"
-            className="flex items-center gap-0.5 overflow-x-auto overscroll-x-contain p-1.5"
+            className="flex items-center gap-6 overflow-x-auto overscroll-x-contain px-6 sm:px-0"
             role="group"
             style={{
               scrollbarWidth: "none",
@@ -182,7 +182,7 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
                       inline: "nearest",
                     });
                   }}
-                  className="pill"
+                  className="quiet-link py-3 text-caption"
                 >
                   {project.name}
                 </button>
@@ -192,8 +192,8 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
         </div>
       ) : label ? (
         <p
-          className="px-2 pb-1 pt-2.5 text-caption"
-          style={{ color: "var(--text-secondary)" }}
+          className="pt-3 text-caption"
+          style={{ color: "var(--text-muted)" }}
         >
           {label}
         </p>
