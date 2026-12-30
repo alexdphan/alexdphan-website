@@ -34,9 +34,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/opengraph-image.png",
-        width: 5120,
-        height: 2880,
-        alt: "AP — Alex Phan",
+        width: 2400,
+        height: 1260,
+        alt: "AP, Alex Phan. Pursuing opportunities elegantly simple, yet overlooked.",
       },
     ],
     locale: "en_US",

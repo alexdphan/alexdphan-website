@@ -14,10 +14,20 @@ export default function Home() {
           className="profile-image size-12 shrink-0 object-cover"
           priority
         />
-        <h1 className="text-heading">
-          Alex Phan
-          <span className="sr-only">, angel investor and growth advisor</span>
-        </h1>
+        <div>
+          <h1 className="text-heading">
+            <span aria-hidden="true">AP</span>
+            <span className="sr-only">
+              Alex Phan, angel investor and growth advisor
+            </span>
+          </h1>
+          <p
+            aria-hidden="true"
+            className="text-body text-[var(--text-muted)]"
+          >
+            Alex Phan
+          </p>
+        </div>
       </header>
 
       <InteractiveBio />

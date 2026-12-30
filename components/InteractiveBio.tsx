@@ -180,8 +180,21 @@ export default function InteractiveBio() {
           </p>
 
           <p className="text-body text-pretty text-[var(--text-muted)]">
-            Angel investing &amp; growth advising on the side. Previously,
-            growth engineer at{" "}
+            Building{" "}
+            <a
+              href="https://gtm-work.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link whitespace-nowrap"
+            >
+              GTM Work
+            </a>
+            , AI agents for revenue teams. Angel investing &amp; growth advising
+            on the side.
+          </p>
+
+          <p className="text-body text-pretty text-[var(--text-muted)]">
+            Previously, growth engineer at{" "}
             <button
               type="button"
               className="inline-preview-trigger text-link touch-target"
