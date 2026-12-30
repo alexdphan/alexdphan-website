@@ -28,7 +28,7 @@ const themeScript = `
       document.documentElement.classList.toggle('dark', isDark);
       document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isDark ? '#111110' : '#f6f5f2');
+      if (meta) meta.setAttribute('content', isDark ? '#0f0f0e' : '#fdfdfc');
     };
 
     applyTheme(query.matches);
@@ -48,7 +48,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#f6f5f2" />
+        <meta name="theme-color" content="#fdfdfc" />
         <meta
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"

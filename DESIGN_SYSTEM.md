@@ -2,7 +2,8 @@
 
 One size, one weight, two tones, one link style. Tokens live in `app/globals.css`.
 
-- **Paper and ink.** Warm paper background, soft ink text, one muted tone. No accent colors.
+- **Paper and ink.** Near-white paper with a trace of warmth, near-black ink, one muted tone. No accent colors.
+- **Ink marks what matters.** On the home page the name, the opening line and anything you can press are ink; connecting words are muted.
 - **Type.** Open Runde 400 at 15px everywhere. Do not add sizes or weights; use space and tone for hierarchy.
 - **`text-link`.** A hairline underline that darkens on hover or while its preview is open.
 - **`quiet-link`.** Lists of choices, profiles and footer links: muted, ink when hovered or selected.

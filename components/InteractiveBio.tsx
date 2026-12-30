@@ -179,7 +179,7 @@ export default function InteractiveBio() {
             Pursuing opportunities elegantly simple, yet overlooked.
           </p>
 
-          <p className="text-body text-pretty">
+          <p className="text-body text-pretty text-[var(--text-muted)]">
             Angel investing &amp; growth advising on the side. Previously,
             growth engineer at{" "}
             <button
@@ -200,7 +200,7 @@ export default function InteractiveBio() {
             .
           </p>
 
-          <p className="text-body text-pretty">
+          <p className="text-body text-pretty text-[var(--text-muted)]">
             <button
               type="button"
               className="inline-preview-trigger text-link touch-target"
