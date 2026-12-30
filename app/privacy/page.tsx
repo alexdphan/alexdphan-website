@@ -56,7 +56,7 @@ export default function PrivacyPage() {
                 data. For a privacy question about this website, email {" "}
                 <a
                   href="mailto:alexphan0515@gmail.com"
-                  className="underline underline-offset-4"
+                  className="text-link"
                 >
                   alexphan0515@gmail.com
                 </a>

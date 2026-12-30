@@ -69,6 +69,10 @@ const BROWSERBASE_PROJECTS: Project[] = [
   },
 ];
 
+function streamPoster(video: string) {
+  return `${STREAM_ORIGIN}/${video}/thumbnails/thumbnail.jpg?height=600`;
+}
+
 const YOUTUBE_PREVIEWS = {
   nyc: {
     id: "VGnFLdQW39A",
@@ -87,7 +91,7 @@ function streamUrl(video: string) {
 }
 
 function youtubeUrl(id: string) {
-  return `https://www.youtube.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&fs=0&iv_load_policy=3&disablekb=1&cc_load_policy=0&playsinline=1&loop=1&playlist=${id}`;
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&controls=0&modestbranding=1&rel=0&showinfo=0&fs=0&iv_load_policy=3&disablekb=1&cc_load_policy=0&playsinline=1&loop=1&playlist=${id}`;
 }
 
 export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) {
@@ -111,6 +115,9 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
   const src = isStream
     ? streamUrl(streamProject.video)
     : youtubeUrl(youtubePreview?.id ?? "");
+  const poster = isStream
+    ? streamPoster(streamProject.video)
+    : `https://i.ytimg.com/vi/${youtubePreview?.id}/hqdefault.jpg`;
   const title =
     preview === "rho"
       ? "Rho"
@@ -125,25 +132,26 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
         : youtubePreview?.label;
 
   return (
-    <div className="w-full">
+    <div className="tray w-full">
       <div className="media-frame aspect-video w-full overflow-hidden">
         <VideoIframe
           key={src}
           src={src}
           title={title}
+          poster={poster}
           loading="eager"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
-          className="h-full w-full pointer-events-none"
+          className={`h-full w-full ${isStream ? "" : "pointer-events-none"}`}
           style={{ border: 0 }}
         />
       </div>
 
       {preview === "browserbase" ? (
-        <div className="relative -mx-6 sm:mx-0">
+        <div className="relative -mx-1.5 -mb-1.5">
           <div
             ref={projectListRef}
             aria-label="Browserbase projects"
-            className="flex items-center gap-7 overflow-x-auto overscroll-x-contain px-6 sm:px-0"
+            className="flex items-center gap-0.5 overflow-x-auto overscroll-x-contain p-1.5"
             role="group"
             style={{
               scrollbarWidth: "none",
@@ -174,25 +182,18 @@ export default function MediaPreview({ preview }: { preview: MediaPreviewKey }) 
                       inline: "nearest",
                     });
                   }}
-                  className="cursor-pointer whitespace-nowrap border-none bg-transparent px-0 py-3 text-caption hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2"
-                  style={{
-                    color:
-                      browserbaseProject.id === project.id
-                        ? "var(--gray-900)"
-                        : "var(--gray-400)",
-                  }}
+                  className="pill"
                 >
                   {project.name}
                 </button>
               </span>
             ))}
-            <span className="w-6 shrink-0" aria-hidden="true" />
           </div>
         </div>
       ) : label ? (
         <p
-          className="mt-3 text-caption font-medium"
-          style={{ color: "var(--gray-900)" }}
+          className="px-2 pb-1 pt-2.5 text-caption"
+          style={{ color: "var(--text-secondary)" }}
         >
           {label}
         </p>

@@ -1,38 +1,36 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { preconnect } from "react-dom";
 
-import type { PreviewKey } from "@/components/AnimatedDropdowns";
+import AnimatedDropdowns, {
+  type PreviewKey,
+} from "@/components/AnimatedDropdowns";
 
-type MediaPreviewKey = Exclude<PreviewKey, "contact">;
+const NEON: Record<PreviewKey, string> = {
+  rho: "var(--neon-clover)",
+  browserbase: "var(--neon-orange)",
+  nyc: "var(--neon-blue)",
+  sf: "var(--neon-magenta)",
+  contact: "var(--neon-violet)",
+};
 
-const STREAM_ORIGIN =
-  "https://customer-vs7mnf7pn9caalyg.cloudflarestream.com";
-const YOUTUBE_ORIGIN = "https://www.youtube.com";
-
-const loadAnimatedDropdowns = () => import("@/components/AnimatedDropdowns");
-const AnimatedDropdowns = dynamic(loadAnimatedDropdowns, { ssr: false });
-
-function warmMediaConnection(preview: MediaPreviewKey) {
-  preconnect(
-    preview === "rho" || preview === "browserbase"
-      ? STREAM_ORIGIN
-      : YOUTUBE_ORIGIN
-  );
-}
-
-function warmPreview(preview: PreviewKey) {
-  void loadAnimatedDropdowns();
-  if (preview !== "contact") warmMediaConnection(preview);
-}
+// Slightly longer than the closing transition in globals.css.
+const CLOSE_MS = 200;
 
 export default function InteractiveBio() {
   const [activePreview, setActivePreview] = useState<PreviewKey | null>(null);
-  const [preparedPreviews, setPreparedPreviews] = useState<PreviewKey[]>([]);
+  const [mountedPreviews, setMountedPreviews] = useState<PreviewKey[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
   const dragOverlayRef = useRef<HTMLDivElement>(null);
+
+  // Players exist only while open, so a closed preview stops streaming.
+  useEffect(() => {
+    const timer = window.setTimeout(
+      () => setMountedPreviews(activePreview ? [activePreview] : []),
+      CLOSE_MS
+    );
+    return () => window.clearTimeout(timer);
+  }, [activePreview]);
 
   useEffect(() => {
     if (!activePreview) return;
@@ -54,7 +52,14 @@ export default function InteractiveBio() {
       press = null;
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActivePreview(null);
+      if (event.key !== "Escape") return;
+      const panel = document.getElementById(`profile-preview-${activePreview}`);
+      if (panel?.contains(document.activeElement)) {
+        rootRef.current
+          ?.querySelector<HTMLElement>(`[aria-controls="${panel.id}"]`)
+          ?.focus();
+      }
+      setActivePreview(null);
     };
 
     document.addEventListener("pointerdown", startOutsidePress);
@@ -152,15 +157,10 @@ export default function InteractiveBio() {
     };
   }, []);
 
-  const preparePreview = (preview: PreviewKey) => {
-    warmPreview(preview);
-    setPreparedPreviews((current) =>
+  const togglePreview = (preview: PreviewKey) => {
+    setMountedPreviews((current) =>
       current.includes(preview) ? current : [...current, preview]
     );
-  };
-
-  const togglePreview = (preview: PreviewKey) => {
-    preparePreview(preview);
     setActivePreview((current) => (current === preview ? null : preview));
   };
 
@@ -168,9 +168,7 @@ export default function InteractiveBio() {
     "aria-controls": `profile-preview-${preview}`,
     "aria-expanded": activePreview === preview,
     onClick: () => togglePreview(preview),
-    onFocus: () => preparePreview(preview),
-    onPointerDown: () => preparePreview(preview),
-    onPointerEnter: () => preparePreview(preview),
+    style: { "--neon": NEON[preview] } as React.CSSProperties,
   });
 
   return (
@@ -178,15 +176,15 @@ export default function InteractiveBio() {
       <div ref={rootRef} className="flex w-full flex-col">
         <div className="flex w-full flex-col gap-4 sm:gap-5">
           <p
-            className="text-body text-pretty"
-            style={{ color: "var(--gray-700)" }}
+            className="text-display text-balance"
+            style={{ color: "var(--text-primary)" }}
           >
             Pursuing opportunities elegantly simple, yet overlooked.
           </p>
 
           <p
             className="text-body text-pretty"
-            style={{ color: "var(--gray-700)" }}
+            style={{ color: "var(--text-secondary)" }}
           >
             Angel investing &amp; growth advising on the side. Previously,
             growth engineer at{" "}
@@ -205,12 +203,13 @@ export default function InteractiveBio() {
             >
               Browserbase
             </button>
-            .
+            {/* Keeps the full stop above the highlight. */}
+            <span className="relative">.</span>
           </p>
 
           <p
             className="text-body text-pretty"
-            style={{ color: "var(--gray-700)" }}
+            style={{ color: "var(--text-secondary)" }}
           >
             <button
               type="button"
@@ -239,12 +238,10 @@ export default function InteractiveBio() {
           </p>
         </div>
 
-        {preparedPreviews.length > 0 ? (
-          <AnimatedDropdowns
-            activePreview={activePreview}
-            preparedPreviews={preparedPreviews}
-          />
-        ) : null}
+        <AnimatedDropdowns
+          activePreview={activePreview}
+          mountedPreviews={mountedPreviews}
+        />
       </div>
 
       <div

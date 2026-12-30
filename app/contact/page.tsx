@@ -25,14 +25,14 @@ export default function ContactPage() {
                 Email is the most direct route: {" "}
                 <a
                   href="mailto:alexphan0515@gmail.com"
-                  className="underline underline-offset-4"
+                  className="text-link"
                 >
                   alexphan0515@gmail.com
                 </a>
                 . You can also find me on {" "}
                 <a
                   href="https://linkedin.com/in/alexanderdphan"
-                  className="underline underline-offset-4"
+                  className="text-link"
                   rel="noopener noreferrer"
                 >
                   LinkedIn
@@ -40,7 +40,7 @@ export default function ContactPage() {
                 and {" "}
                 <a
                   href="https://x.com/alexdphan"
-                  className="underline underline-offset-4"
+                  className="text-link"
                   rel="noopener noreferrer"
                 >
                   X

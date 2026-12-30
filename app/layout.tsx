@@ -13,12 +13,14 @@ export const viewport: Viewport = {
 };
 
 const openRunde = localFont({
-  src: "./fonts/open-runde-latin-subset-400.woff2",
+  src: [
+    { path: "./fonts/open-runde-latin-subset-400.woff2", weight: "400" },
+    { path: "./fonts/open-runde-latin-subset-600.woff2", weight: "600" },
+  ],
   display: "swap",
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
   preload: true,
   variable: "--font-open-runde",
-  weight: "400",
 });
 
 const themeScript = `
@@ -28,7 +30,7 @@ const themeScript = `
       document.documentElement.classList.toggle('dark', isDark);
       document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
       const meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', isDark ? '#111110' : '#f6f5f2');
+      if (meta) meta.setAttribute('content', isDark ? '#0c0c0c' : '#ffffff');
     };
 
     applyTheme(query.matches);
@@ -48,7 +50,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <meta name="theme-color" content="#f6f5f2" />
+        <meta name="theme-color" content="#ffffff" />
         <meta
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
@@ -67,7 +69,7 @@ export default function RootLayout({
           style={{ backgroundColor: "var(--bg-outer)" }}
         >
           <main
-            className="page-shell relative z-0 w-full max-w-lg"
+            className="page-shell relative z-0 w-full max-w-xl"
             style={{ backgroundColor: "var(--bg-content)" }}
           >
             {children}

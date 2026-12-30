@@ -20,18 +20,18 @@ type InfoPageProps = {
 
 export default function InfoPage({ title, intro, sections }: InfoPageProps) {
   return (
-    <article className="flex w-full flex-col gap-8">
-      <header className="flex flex-col gap-4">
+    <article className="flex w-full flex-col gap-10">
+      <header className="flex flex-col gap-10">
         <Link
           href="/"
-          className="touch-target w-fit text-caption underline decoration-[var(--text-muted)] underline-offset-4"
-          style={{ color: "var(--text-muted)" }}
+          className="touch-target text-heading w-fit"
+          style={{ color: "var(--text-primary)" }}
         >
           Alex Phan
         </Link>
         <div className="flex flex-col gap-2">
           <h1
-            className="text-heading"
+            className="text-title"
             style={{ color: "var(--text-primary)" }}
           >
             {title}
@@ -56,7 +56,7 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
             </h2>
             <div
               className="flex flex-col gap-3 text-body text-pretty"
-              style={{ color: "var(--gray-700)" }}
+              style={{ color: "var(--text-secondary)" }}
             >
               {section.content}
             </div>
@@ -66,7 +66,7 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
 
       <nav
         aria-label="Information pages"
-        className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-subtle)] pt-4 text-caption"
+        className="flex flex-wrap gap-x-5 gap-y-2 text-caption"
       >
         {INFO_LINKS.map((link) => {
           const isCurrent = link.label === title;
@@ -75,14 +75,13 @@ export default function InfoPage({ title, intro, sections }: InfoPageProps) {
               key={link.href}
               href={link.href}
               aria-current={isCurrent ? "page" : undefined}
-              className="touch-target underline underline-offset-4 aria-[current=page]:no-underline"
-              style={isCurrent ? { color: "var(--text-muted)" } : undefined}
+              className={`touch-target ${isCurrent ? "text-[var(--text-muted)]" : "text-link"}`}
             >
               {link.label}
             </Link>
           );
         })}
-        <a href="/llms.txt" className="touch-target underline underline-offset-4">
+        <a href="/llms.txt" className="touch-target text-link">
           Agent guide
         </a>
       </nav>

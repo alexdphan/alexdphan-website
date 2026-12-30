@@ -47,9 +47,9 @@
 
 body {
   font-family: var(--font-open-runde), ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.65;
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -82,21 +82,6 @@ html {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Global Link and Button Styles */
-@media (hover: hover) and (pointer: fine) {
-  a:not(.no-hover):hover,
-  button.underline:hover {
-    opacity: 0.7 !important;
-  }
-}
-
-/* Touch has no hover, so confirm the press instead */
-@media (hover: none) {
-  a:not(.no-hover):active {
-    opacity: 0.6;
-  }
-}
-
 /* Page column: clears the notch, home indicator, and landscape insets */
 .page-shell {
   padding-top: calc(4rem + env(safe-area-inset-top));
@@ -110,6 +95,11 @@ html {
     padding-top: calc(5rem + env(safe-area-inset-top));
     padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
+}
+
+/* The short home page sits a little lower so it feels placed, not stranded */
+.home-shell {
+  padding-top: clamp(0rem, 9vh, 6rem);
 }
 
 /* Grows the tappable area toward 44px without shifting the layout */
@@ -217,16 +207,33 @@ html {
 :root {
   --radius: 0.625rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spatial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 
-  /* Light Mode - Semantic Neutrals */
-  --text-primary: #1a1a18;
-  --text-muted: #666661;
-  --border-subtle: oklch(0 0 0 / 0.1);
-  --image-outline: oklch(0 0 0 / 0.1);
-  --surface-raised: #fbfaf7;
-  --surface-outline: 0 0 0 1px oklch(0 0 0 / 0.08);
-  --modal-scrim: rgb(17 17 16 / 0.08);
+  /* GTM Work foundations: zero-chroma neutrals */
+  --text-primary: oklch(0.165 0 none);
+  --text-secondary: oklch(0.44 0 none);
+  --text-muted: oklch(0.532 0 none);
+  --text-inverse: oklch(0.985 0 none);
+  --border-subtle: oklch(0 0 none / 0.08);
+  --image-outline: oklch(0 0 none / 0.08);
+  --surface-page: oklch(1 0 none);
+  --surface-tray: oklch(0.965 0 none);
+  --surface-control-hover: oklch(0.925 0 none);
+  --surface-raised: oklch(1 0 none);
+  --surface-outline: 0 0 0 1px var(--border-subtle);
+  --elevation-raised:
+    0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06),
+    0 2px 4px oklch(0 0 0 / 0.04);
+  --modal-scrim: oklch(0 0 0 / 0.08);
+
+  /* Neon pigments, one per place. Same values as GTM Work's neon.css. */
+  --neon-clover: oklch(0.665 0.214 142);
+  --neon-orange: oklch(0.654 0.228 34.814);
+  --neon-blue: oklch(0.661 0.183 254.887);
+  --neon-magenta: oklch(0.665 0.283 342.957);
+  --neon-violet: oklch(0.563 0.292 303.623);
+  --neon-wash: 24%;
 
   /* Compatibility aliases for existing components */
   --gray-100: var(--border-subtle);
@@ -235,12 +242,12 @@ html {
   --gray-900: var(--text-primary);
 
   /* Light Mode - Backgrounds */
-  --bg-outer: #f6f5f2;
-  --bg-content: #f6f5f2;
-  --bg-player: #f6f5f2;
+  --bg-outer: var(--surface-page);
+  --bg-content: var(--surface-page);
+  --bg-player: var(--surface-page);
 
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -276,25 +283,32 @@ html {
  */
 .dark {
   /* Dark Mode - Semantic Neutrals */
-  --text-primary: #d8d8d3;
-  --text-muted: #92928c;
-  --border-subtle: oklch(1 0 0 / 0.12);
-  --image-outline: oklch(1 0 0 / 0.1);
-  --surface-raised: #191918;
-  --surface-outline: 0 0 0 1px oklch(1 0 0 / 0.1);
-  --modal-scrim: rgb(0 0 0 / 0.22);
+  --text-primary: oklch(0.955 0 none);
+  --text-secondary: oklch(0.8 0 none);
+  --text-muted: oklch(0.7 0 none);
+  --text-inverse: oklch(0.165 0 none);
+  --border-subtle: oklch(1 0 none / 0.09);
+  --image-outline: oklch(1 0 none / 0.09);
+  --surface-page: oklch(0.155 0 none);
+  --surface-tray: oklch(0.212 0 none);
+  --surface-control-hover: oklch(0.32 0 none);
+  --surface-raised: oklch(0.29 0 none);
+  --surface-outline: 0 0 0 1px var(--border-subtle);
+  --elevation-raised: 0 0 0 1px var(--border-subtle);
+  --modal-scrim: oklch(0 0 0 / 0.22);
+  --neon-wash: 38%;
   --gray-100: var(--border-subtle);
   --gray-400: var(--text-muted);
   --gray-700: var(--text-primary);
   --gray-900: var(--text-primary);
 
   /* Dark Mode - Backgrounds */
-  --bg-outer: #111110;
-  --bg-content: #111110;
-  --bg-player: #111110;
+  --bg-outer: var(--surface-page);
+  --bg-content: var(--surface-page);
+  --bg-player: var(--surface-page);
 
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
+  --background: var(--surface-page);
+  --foreground: var(--text-primary);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -370,39 +384,158 @@ html {
   background-color: var(--gray-400);
 }
 
-/* Radically Simplified Typography - 3 Sizes Maximum */
+/* Four sizes, two weights: 400 to read, 600 to lead */
+.text-display {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+}
+
+.text-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
 .text-heading {
-  font-family: inherit;
-  font-size: 0.875rem; /* 14px maximum */
-  font-weight: 500;
-  letter-spacing: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   line-height: 1.4;
 }
 
 .text-body {
-  font-family: inherit;
-  font-size: 0.875rem; /* 14px */
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0;
+  line-height: 1.65;
 }
 
 .text-caption {
-  font-family: inherit;
-  font-size: 0.8125rem; /* 13px */
+  font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
-  letter-spacing: 0;
 }
 
 .profile-image {
+  border-radius: 9999px;
   outline: 1px solid var(--image-outline);
   outline-offset: -1px;
 }
 
+/* Prose link: quiet underline, full ink on hover */
+.text-link {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+/* Tray: a soft neutral shell holding one raised surface */
+.tray {
+  padding: 0.375rem;
+  border-radius: 1rem;
+  background-color: var(--surface-tray);
+}
+
 .media-frame {
-  outline: 1px solid var(--image-outline);
-  outline-offset: -1px;
+  border-radius: 0.625rem;
+  background-color: var(--surface-control-hover);
+  box-shadow: var(--elevation-raised);
+}
+
+.pill {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding-inline: 0.875rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--ease-spatial),
+    color 120ms var(--ease-spatial),
+    transform 120ms var(--ease-spatial);
+}
+
+.pill:active {
+  transform: scale(0.97);
+}
+
+.pill[aria-pressed="true"],
+.pill-raised {
+  background-color: var(--surface-raised);
+  box-shadow: var(--elevation-raised);
+  color: var(--text-primary);
+}
+
+.pill-primary {
+  background-color: var(--text-primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+}
+
+.pill:focus-visible,
+.text-link:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .pill:not(.pill-primary, [aria-pressed="true"]):hover {
+    background-color: var(--surface-control-hover);
+    color: var(--text-primary);
+  }
+
+  .pill-primary:hover {
+    background-color: color-mix(
+      in oklab,
+      var(--text-primary) 86%,
+      var(--surface-page)
+    );
+  }
+}
+
+/* Disclosure: closes faster than it opens, never bounces */
+.disclosure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 150ms var(--ease-spatial),
+    opacity 65ms var(--ease-spatial);
+}
+
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+  transition:
+    grid-template-rows 160ms var(--ease-spatial),
+    opacity 115ms var(--ease-spatial);
+}
+
+@starting-style {
+  .disclosure[data-open="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+.disclosure > div {
+  min-height: 0;
+  overflow: clip;
 }
 
 .surface-panel {
@@ -410,29 +543,45 @@ html {
   box-shadow: var(--surface-outline);
 }
 
+/* Each trigger carries one neon: a thin line at rest, a wash when active */
 .inline-preview-trigger {
+  --wash: transparent;
   appearance: none;
   display: inline;
-  padding: 0;
+  margin-inline: -0.1875rem;
+  padding: 0.0625rem 0.1875rem;
   border: 0;
-  background: transparent;
+  border-radius: 0.375rem;
+  background-color: var(--wash);
   color: var(--text-primary);
   font: inherit;
   line-height: inherit;
   vertical-align: baseline;
   cursor: pointer;
   text-decoration-line: underline;
-  text-decoration-color: var(--text-muted);
-  text-decoration-thickness: from-font;
+  text-decoration-color: var(--neon);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.25em;
-  text-decoration-skip-ink: auto;
   white-space: nowrap;
   touch-action: manipulation;
+  transition:
+    background-color 110ms var(--ease-spatial),
+    text-decoration-color 110ms var(--ease-spatial);
+}
+
+.inline-preview-trigger[aria-expanded="true"] {
+  --wash: color-mix(in oklab, var(--neon) var(--neon-wash), var(--surface-page));
+  text-decoration-color: transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .inline-preview-trigger:hover {
-    text-decoration-color: currentColor;
+    --wash: color-mix(
+      in oklab,
+      var(--neon) var(--neon-wash),
+      var(--surface-page)
+    );
+    text-decoration-color: transparent;
   }
 }
 
@@ -441,18 +590,13 @@ html {
   inset-block: -0.125rem;
 }
 
-.inline-preview-trigger[aria-expanded="true"] {
-  text-decoration-color: currentColor;
-}
-
 .inline-preview-trigger:active {
   opacity: 0.72;
 }
 
 .inline-preview-trigger:focus-visible {
   outline: 2px solid currentColor;
-  outline-offset: 3px;
-  border-radius: 2px;
+  outline-offset: 1px;
 }
 
 .preview-panel {
@@ -469,6 +613,16 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .disclosure,
+  .disclosure[data-open="true"],
+  .pill {
+    transition: none;
+  }
+
+  .pill:active {
+    transform: none;
+  }
+
   body,
   a:not(.no-hover),
   button.underline,
@@ -493,13 +647,15 @@ html {
 
 @media (prefers-contrast: more) {
   :root {
-    --text-muted: #4f4f4a;
+    --text-secondary: oklch(0.32 0 none);
+    --text-muted: oklch(0.4 0 none);
     --border-subtle: oklch(0 0 0 / 0.2);
     --image-outline: oklch(0 0 0 / 0.2);
   }
 
   .dark {
-    --text-muted: #c3c3bd;
+    --text-secondary: oklch(0.92 0 none);
+    --text-muted: oklch(0.86 0 none);
     --border-subtle: oklch(1 0 0 / 0.22);
     --image-outline: oklch(1 0 0 / 0.22);
   }
