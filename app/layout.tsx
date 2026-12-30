@@ -36,6 +36,21 @@ const themeScript = `
   })();
 `;
 
+// Browsers that support it render a page on hover, so navigation is instant.
+const speculationRules = JSON.stringify({
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/*.txt", "/*.xml"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -61,6 +76,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(profilePageJsonLd).replace(/</g, "\\u003c"),
           }}
+        />
+        <script
+          type="speculationrules"
+          dangerouslySetInnerHTML={{ __html: speculationRules }}
         />
         <div
           className="flex min-h-dvh justify-center overflow-x-hidden overflow-y-auto"

@@ -1,9 +1,4 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
-
 import MediaPreview from "@/components/MediaPreview";
-import { springs, transitions } from "@/lib/animation";
 
 export type PreviewKey = "rho" | "browserbase" | "nyc" | "sf" | "contact";
 type MediaPreviewKey = Exclude<PreviewKey, "contact">;
@@ -73,8 +68,6 @@ export default function AnimatedDropdowns({
   activePreview: PreviewKey | null;
   preparedPreviews: readonly PreviewKey[];
 }) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <>
       {PREVIEWS.map((preview) => {
@@ -82,48 +75,27 @@ export default function AnimatedDropdowns({
 
         const isContact = preview === "contact";
         const isActive = activePreview === preview;
-        const hiddenState = isContact
-          ? { opacity: 0, height: 0, marginTop: 0 }
-          : { opacity: 0, height: 0 };
-        const visibleState = isContact
-          ? { opacity: 1, height: "auto", marginTop: 24 }
-          : { opacity: 1, height: "auto" };
-        const transition = shouldReduceMotion
-          ? { duration: 0 }
-          : isContact
-            ? {
-                ...springs.snappy,
-                opacity: { ...transitions.fade, duration: 0.12 },
-              }
-            : springs.snappy;
-
         return (
-          <motion.div
+          <div
             id={`profile-preview-${preview}`}
             key={preview}
-            initial={hiddenState}
-            animate={isActive ? visibleState : hiddenState}
-            transition={transition}
-            className="w-full"
-            style={{
-              // Clip only vertically so the project list can bleed to the screen edge.
-              overflowX: "visible",
-              overflowY: "clip",
-              pointerEvents: isActive ? "auto" : "none",
-            }}
+            className="disclosure w-full"
+            data-open={isActive}
             role="region"
             aria-hidden={!isActive}
             aria-label={previewLabel(preview)}
             inert={!isActive}
           >
-            {isContact ? (
-              <ContactLinks />
-            ) : (
-              <div className="relative w-full pt-6">
-                <MediaPreview preview={preview as MediaPreviewKey} />
+            <div className="disclosure-content">
+              <div className="pt-6">
+                {isContact ? (
+                  <ContactLinks />
+                ) : (
+                  <MediaPreview preview={preview as MediaPreviewKey} />
+                )}
               </div>
-            )}
-          </motion.div>
+            </div>
+          </div>
         );
       })}
     </>

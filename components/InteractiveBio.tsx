@@ -1,15 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
-import type { PreviewKey } from "@/components/AnimatedDropdowns";
-
-const loadAnimatedDropdowns = () => import("@/components/AnimatedDropdowns");
-const AnimatedDropdowns = dynamic(loadAnimatedDropdowns, { ssr: false });
+import AnimatedDropdowns, {
+  type PreviewKey,
+} from "@/components/AnimatedDropdowns";
 
 // Long enough for the closing animation to finish.
-const CLOSE_MS = 400;
+const CLOSE_MS = 250;
 
 export default function InteractiveBio() {
   const [activePreview, setActivePreview] = useState<PreviewKey | null>(null);
@@ -144,10 +142,8 @@ export default function InteractiveBio() {
     };
   }, []);
 
-  // Hovering loads our own code only. Video providers are contacted on click,
-  // as the privacy page promises.
-  const warmCode = () => void loadAnimatedDropdowns();
-
+  // Video providers are contacted on click, never on hover, as the privacy page
+  // promises.
   const togglePreview = (preview: PreviewKey) => {
     setPreparedPreviews((current) =>
       current.includes(preview) ? current : [...current, preview]
@@ -159,8 +155,6 @@ export default function InteractiveBio() {
     "aria-controls": `profile-preview-${preview}`,
     "aria-expanded": activePreview === preview,
     onClick: () => togglePreview(preview),
-    onFocus: warmCode,
-    onPointerEnter: warmCode,
   });
 
   return (

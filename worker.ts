@@ -22,6 +22,27 @@ interface Env {
 const CANONICAL_URL = new URL(SITE_ORIGIN);
 const APEX_HOST = CANONICAL_URL.hostname.replace(/^www\./, "");
 
+const SECURITY_HEADERS: Readonly<Record<string, string>> = {
+  "Content-Security-Policy": [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "connect-src 'self' https://cloudflareinsights.com",
+    "frame-src https://customer-vs7mnf7pn9caalyg.cloudflarestream.com https://www.youtube-nocookie.com",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+  ].join("; "),
+  "Permissions-Policy": "camera=(), geolocation=(), microphone=()",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+};
+
+const CACHEABLE_FILE = /\.(?:ico|jpe?g|png|webp|gif|svg)$/i;
+
 const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -34,7 +55,14 @@ const worker = {
 
     const isReadMethod = request.method === "GET" || request.method === "HEAD";
     if (!isReadMethod || !isNegotiablePagePath(url.pathname)) {
-      return env.ASSETS.fetch(request);
+      const response = await env.ASSETS.fetch(request);
+      if (!response.ok || !CACHEABLE_FILE.test(url.pathname)) return response;
+      const headers = new Headers(response.headers);
+      headers.set(
+        "Cache-Control",
+        "public, max-age=86400, stale-while-revalidate=604800"
+      );
+      return new Response(response.body, { status: response.status, headers });
     }
 
     const pathname = normalizePathname(url.pathname);
@@ -62,6 +90,9 @@ const worker = {
     const headers = new Headers(assetResponse.headers);
     headers.set("Link", representationLink(pathname));
     addVaryAccept(headers);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) {
+      headers.set(name, value);
+    }
 
     return new Response(assetResponse.body, {
       status: assetResponse.status,

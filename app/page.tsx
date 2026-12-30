@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+import alex from "@/app/images/alex.webp";
 import InteractiveBio from "@/components/InteractiveBio";
 
 export default function Home() {
@@ -8,7 +9,7 @@ export default function Home() {
       <header className="w-full">
         <div className="flex items-center gap-3">
           <Image
-            src="/alex.jpg"
+            src={alex}
             alt="Alex Phan"
             width={48}
             height={48}
@@ -38,7 +39,10 @@ export default function Home() {
         </div>
       </header>
 
-      <InteractiveBio />
+      {/* Hydrated on its own by scripts/bio-island.tsx */}
+      <div id="bio" className="w-full">
+        <InteractiveBio />
+      </div>
     </div>
   );
 }

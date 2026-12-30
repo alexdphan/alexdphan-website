@@ -1,5 +1,13 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* Not rendered by any page, so keep their classes out of the stylesheet */
+@source not "../components/ArtworkCard.tsx";
+@source not "../components/FloatingMusicPlayer.tsx";
+@source not "../components/MobileNav.tsx";
+@source not "../components/Sidebar.tsx";
+@source not "../components/fancy";
+@source not "../components/stickers";
+@source not "../*.md";
 /* 
  ---break---
  */
@@ -453,6 +461,44 @@ html {
   outline: 2px solid currentColor;
   outline-offset: 3px;
   border-radius: 2px;
+}
+
+/* Previews open and close without a JavaScript animation library */
+.disclosure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease-out;
+}
+
+.disclosure[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@starting-style {
+  .disclosure[data-open="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/* Clip only vertically so the project list can bleed to the screen edge */
+.disclosure-content {
+  min-height: 0;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure {
+    transition: none;
+  }
 }
 
 .preview-panel {
