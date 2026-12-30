@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import AnimatedDropdowns, {
   type PreviewKey,
@@ -24,7 +24,8 @@ export default function InteractiveBio() {
     return () => window.clearTimeout(timer);
   }, [activePreview]);
 
-  useEffect(() => {
+  // Layout effect: listen before the next key press or tap can arrive.
+  useLayoutEffect(() => {
     if (!activePreview) return;
 
     // Close on a tap or click outside, but not when a touch starts a scroll.

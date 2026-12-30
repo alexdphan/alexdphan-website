@@ -81,6 +81,17 @@ test("works from the keyboard and reveals contact links", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test("closes even when Escape follows the click immediately", async ({ page }) => {
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "reach out" });
+  await trigger.evaluate(async (button: HTMLButtonElement) => {
+    button.click();
+    while (button.getAttribute("aria-expanded") !== "true") await Promise.resolve();
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  });
+  await expect(trigger).toHaveAttribute("aria-expanded", "false");
+});
+
 for (const scheme of ["light", "dark"] as const) {
   test(`has no accessibility violations or sideways scroll (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
