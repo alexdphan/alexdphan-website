@@ -23,20 +23,32 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
 
-  let failed = false;
-  for (const path of ["/", "/about", "/contact", "/privacy"]) {
-    const { lhr } = await lighthouse(ORIGIN + path, {
+  const audit = (path) =>
+    lighthouse(ORIGIN + path, {
       port: chrome.port,
       onlyCategories: Object.keys(MIN),
       logLevel: "error",
     });
+
+  // The first run also pays for starting the browser and local server.
+  await audit("/");
+
+  let failed = false;
+  for (const path of ["/", "/about", "/contact", "/privacy"]) {
+    const { lhr } = await audit(path);
     const kb = Math.round(lhr.audits["total-byte-weight"].numericValue / 1024);
     const scores = Object.fromEntries(
       Object.keys(MIN).map((id) => [id, Math.round(lhr.categories[id].score * 100)])
     );
     const ok = kb <= MAX_KB && Object.entries(MIN).every(([id, min]) => scores[id] >= min);
     failed ||= !ok;
-    console.log(ok ? "pass" : "FAIL", path, JSON.stringify(scores), `${kb} KB`);
+    const ms = (id) => `${Math.round(lhr.audits[id].numericValue)} ms`;
+    console.log(
+      ok ? "pass" : "FAIL",
+      path,
+      JSON.stringify(scores),
+      `${kb} KB, LCP ${ms("largest-contentful-paint")}, blocking ${ms("total-blocking-time")}`
+    );
   }
   process.exitCode = failed ? 1 : 0;
 } finally {
